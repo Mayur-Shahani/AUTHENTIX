@@ -1,4 +1,5 @@
 ﻿import { useState } from "react";
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
@@ -37,7 +38,7 @@ const Profile = () => {
 
         try {
             const response = await axios.put(
-                `http://localhost:5000/api/users/${user.id || user._id}`,
+                `${API_URL}/api/users/${user.id || user._id}`,
                 { fullName: fullName.trim(), email: email.trim() },
                 { headers: { Authorization: `Bearer ${token}` } }
             );
