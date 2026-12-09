@@ -3,6 +3,12 @@
 
 A full-stack MERN application designed to provide secure user authentication, account management, and role-based access control. Authentix provides separate experiences for administrators and normal users while protecting sensitive operations through server-side authorization.
 
+## Live Demo
+
+**[Open AUTHENTIX — Live Application](https://authentix-three.vercel.app/)**
+
+The deployed application is available online. User registration and login have been tested successfully.
+
 ---
 
 ## 1. Project Overview
