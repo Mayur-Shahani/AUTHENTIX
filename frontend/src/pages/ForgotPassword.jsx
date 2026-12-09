@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import PasswordInput from "../components/PasswordInput";
@@ -43,7 +44,7 @@ const ForgotPassword = () => {
 
         try {
             const response = await axios.post(
-                "http://localhost:5000/api/auth/reset-password",
+                `${API_URL}/api/auth/reset-password`,
                 { ...form, email: form.email.trim() }
             );
             setSuccess(response.data.message);
