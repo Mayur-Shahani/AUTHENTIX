@@ -11,9 +11,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/auth", authRoutes);
-app.use("/api/users", userRoutes);
-
 app.get("/", (req, res) => {
     res.send("Authentication System API is running");
 });
@@ -38,7 +35,8 @@ async function connectDB() {
     await dbConnectionPromise;
 }
 
-app.use(async (req, res, next) => {
+// This middleware MUST run before the API routes.
+app.use("/api", async (req, res, next) => {
     try {
         await connectDB();
         next();
@@ -47,6 +45,9 @@ app.use(async (req, res, next) => {
         res.status(500).json({ message: "Database connection failed" });
     }
 });
+
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 // Start a local HTTP server only when running this file directly.
 // Vercel imports and serves the exported Express app itself.
