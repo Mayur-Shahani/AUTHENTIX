@@ -18,14 +18,43 @@ app.get("/", (req, res) => {
     res.send("Authentication System API is running");
 });
 
-mongoose.connect(process.env.MONGO_URI)
-    .then(() => {
-        console.log("MongoDB Connected");
-        app.listen(process.env.PORT || 5000, () => {
-            console.log("Server running on port " + (process.env.PORT || 5000));
-        });
-    })
-    .catch((error) => {
-        console.log("MongoDB Connection Error:", error.message);
+// Connect to MongoDB before handling API requests.
+// Reuse the connection across serverless function invocations.
+let dbConnectionPromise;
+
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) {
+        return;
+    }
+
+    if (!dbConnectionPromise) {
+        dbConnectionPromise = mongoose.connect(process.env.MONGO_URI)
+            .catch((error) => {
+                dbConnectionPromise = null;
+                throw error;
+            });
+    }
+
+    await dbConnectionPromise;
+}
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        console.error("MongoDB Connection Error:", error.message);
+        res.status(500).json({ message: "Database connection failed" });
+    }
+});
+
+// Start a local HTTP server only when running this file directly.
+// Vercel imports and serves the exported Express app itself.
+if (require.main === module && !process.env.VERCEL) {
+    const PORT = process.env.PORT || 5000;
+    app.listen(PORT, () => {
+        console.log("Server running on port " + PORT);
     });
+}
+
 module.exports = app;
