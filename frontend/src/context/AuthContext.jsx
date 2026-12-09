@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { AuthContext } from "./AuthContextBase";
 
@@ -18,7 +19,7 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(localStorage.getItem("token") || "");
 
     const login = async (email, password) => {
-        const response = await axios.post("http://localhost:5000/api/auth/login", { email, password });
+        const response = await axios.post(`${API_URL}/api/auth/login`, { email, password });
         localStorage.setItem("token", response.data.token);
         localStorage.setItem("user", JSON.stringify(response.data.user));
         setToken(response.data.token);
@@ -27,7 +28,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     const signup = async (data) => {
-        return await axios.post("http://localhost:5000/api/auth/register", data);
+        return await axios.post(`${API_URL}/api/auth/register`, data);
     };
 
     const updateUser = (updatedUser) => {
