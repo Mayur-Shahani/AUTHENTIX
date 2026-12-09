@@ -1,4 +1,5 @@
 ﻿import { useEffect, useState } from "react";
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
@@ -12,7 +13,7 @@ const AdminDashboard = () => {
     useEffect(() => {
         const fetchUsers = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/api/users", {
+                const response = await axios.get(`${API_URL}/api/users`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 setUsers(response.data);
