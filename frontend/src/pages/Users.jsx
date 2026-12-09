@@ -1,4 +1,5 @@
 ﻿import { useCallback, useEffect, useMemo, useState } from "react";
+import { API_URL } from "../config/api";
 import axios from "axios";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
@@ -13,7 +14,7 @@ const Users = () => {
     const headers = useMemo(() => ({ Authorization: `Bearer ${token}` }), [token]);
 
     const fetchUsers = useCallback(async () => {
-        const response = await axios.get("http://localhost:5000/api/users", { headers });
+        const response = await axios.get(`${API_URL}/api/users`, { headers });
         return response.data;
     }, [headers]);
 
@@ -30,7 +31,7 @@ const Users = () => {
     const saveUser = async () => {
         setError("");
         try {
-            await axios.put(`http://localhost:5000/api/users/${editing._id}`, {
+            await axios.put(`${API_URL}/api/users/${editing._id}`, {
                 fullName: editing.fullName,
                 email: editing.email,
                 role: editing.role
@@ -48,7 +49,7 @@ const Users = () => {
 
         setError("");
         try {
-            await axios.delete(`http://localhost:5000/api/users/${id}`, { headers });
+            await axios.delete(`${API_URL}/api/users/${id}`, { headers });
             setUsers(await fetchUsers());
         } catch (err) {
             setError(err.response?.data?.message || "Unable to delete user.");
